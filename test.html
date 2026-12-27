@@ -322,7 +322,7 @@ function showFriendDone() {
 // 2回目以降の人：お店のトークをLINEの中で直接開く（Safariを通らない）。友だちでなければ友だち追加へ
 function openChat() {
   if (!liff.isInClient()) return openFriendPage();
-  checkFriend(1).then(function(friend) {
+  liff.getFriendship().then(function(f) { return f.friendFlag; }, function() { return true; }).then(function(friend) {
     trace('友だち：' + (friend ? 'はい' : 'いいえ'));
     if (!friend) return addFriend();
     trace('トークを開く');
