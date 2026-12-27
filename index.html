@@ -316,9 +316,11 @@ function openChat() {
   });
 }
 
+var friendPageOpened = false;
 function openFriendPage() {
   if (liff.isInClient()) {
-    liff.openWindow({ url: FRIEND_ADD_URL, external: true });
+    liff.openWindow({ url: FRIEND_ADD_URL, external: friendPageOpened });
+    friendPageOpened = true;
   } else {
     window.location.href = FRIEND_ADD_URL;
   }
